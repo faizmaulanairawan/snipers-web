@@ -205,6 +205,92 @@ background:linear-gradient(90deg,var(--login-left) 0 57%,var(--login-right) 57% 
 }
 
 .sn-card,.sn-tl,.sn-tl-item,.sn-list-row{min-width:0;max-width:100%}.sn-tl-item>*,.sn-list-row>*{min-width:0}.truncate{min-width:0}
+
+/* ===== Penyesuaian responsif desktop & mobile (fitur/data/navigasi tidak berubah) ===== */
+html,body{overflow-x:clip}
+img,svg,video,canvas{max-width:100%}
+.sn-shell,.sn-main,.sn-page,.sn-card,.sn-login-card{min-width:0}
+input,select,textarea{max-width:100%}
+
+/* Tablet: login menumpuk dengan urutan baca yang wajar, tabel lebih ramping */
+@media(min-width:768px) and (max-width:1023px){
+.sn-login-head{order:1}.sn-login-intro{order:2}.sn-login-card{order:3}.sn-login-features{order:4}.sn-login-foot{order:5}.sn-login-spacer{order:6}
+.sn-login-intro h1{font-size:32px!important;line-height:40px!important}
+.sn-login-card{max-width:640px!important}
+.sn-table th,.sn-table td{padding:10px 12px}
+}
+
+/* Mobile */
+@media(max-width:767px){
+.sn-shell{padding-left:16px;padding-right:16px}
+.sn-main{padding:18px 0 calc(118px + env(safe-area-inset-bottom))}
+.sn-page{gap:16px}
+.sn-card{padding:18px 16px}
+.sn-card-pad{padding:18px 16px 14px}
+.sn-util-card{padding:16px}
+.sn-util-item{padding:14px}
+.sn-sheet{padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+
+/* Header halaman: judul di atas, aksi di bawahnya */
+.sn-page-head{flex-direction:column;align-items:stretch;gap:12px}
+.sn-ph-actions{width:100%}
+.sn-ph-actions>button{flex:1 1 auto;min-height:48px}
+.sn-ph-eyebrow{font-size:11.5px}
+
+/* Target sentuh ±44px & teks isi ≥12px */
+.btn-primary,.btn-tonal{min-height:48px}
+.input{min-height:48px;font-size:16px}
+.sn-icon-btn{width:44px;height:44px}
+.sn-link{min-height:44px;padding:6px 2px}
+.sn-seg button,.sn-theme-seg button{min-height:42px}
+header button[aria-label="Peringatan Sistem"],header button[aria-label="Pusat Utilitas & Pengaturan"]{width:44px!important;height:44px!important}
+header button[aria-label="Ganti peran"],header button[aria-label="Status sinkronisasi spreadsheet"]{min-height:40px;padding-left:12px;padding-right:12px;font-size:12px}
+.sn-step{font-size:12px}
+.sn-step-circle{width:30px;height:30px}
+.sn-step:not(:last-child)::after{top:15px;left:calc(50% + 18px);right:calc(-50% + 18px)}
+.sn-cal-day{height:42px}
+.sn-stat{padding:16px 14px}
+.sn-stat-icon{width:36px;height:36px}
+.sn-stat-value{font-size:25px;line-height:31px}
+
+/* Pil filter: satu baris yang bisa digeser horizontal */
+.sn-pills{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.sn-pills::-webkit-scrollbar{display:none}
+.sn-pill{flex-shrink:0;min-height:44px;padding:10px 16px;font-size:12.5px}
+
+/* Tabel menjadi kartu: teks terbaca penuh, tidak terpotong paksa */
+.sn-table{font-size:14px}
+.sn-table tr{padding:16px}
+.sn-table td[data-label]::before{font-size:11px;margin-top:8px}
+main .truncate{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+article.sn-card>.flex{flex-wrap:wrap}
+article.sn-card>.flex>div{flex:1 1 170px;min-width:0}
+article.sn-card p.flex{flex-wrap:wrap}
+article.sn-card>.flex>.chip{margin-left:auto}
+
+/* Navigasi kapsul melayang: jarak aman tepi + safe-area */
+nav[aria-label="Navigasi utama"]{padding-left:14px;padding-right:14px;padding-bottom:env(safe-area-inset-bottom)}
+nav[aria-label="Navigasi utama"]>.card{margin-bottom:10px}
+nav[aria-label="Navigasi utama"] button>span:last-child{font-size:11px}
+
+/* Login: hero diringkas, kartu lebar penuh mudah dijangkau jempol */
+.sn-login{padding:14px 16px calc(24px + env(safe-area-inset-bottom));gap:14px}
+.sn-login-head{order:1}
+.sn-login-intro{order:2;padding-top:2px}
+.sn-login-card{order:3;width:100%;padding:20px!important}
+.sn-login-foot{order:4;justify-content:center;text-align:center}
+.sn-login-features,.sn-login-spacer{display:none!important}
+.sn-login-intro h1{font-size:25px!important;line-height:32px!important;margin-top:8px}
+.sn-login-intro>p{font-size:13px!important;line-height:19px!important}
+.sn-login-card-title{font-size:22px;line-height:28px}
+.sn-login-verify{min-height:44px;padding:10px 16px}
+.sn-theme-seg button{padding:0 10px;font-size:11.5px}
+}
+@media(max-width:400px){
+header button[aria-label="Ganti peran"],header button[aria-label="Status sinkronisasi spreadsheet"]{padding-left:10px;padding-right:10px;font-size:11.5px;white-space:nowrap}
+.sn-theme-seg button{padding:0 7px;font-size:11px}
+.sn-stat-caption{font-size:12px}
+}
 </style>
   </head>
   <body>
